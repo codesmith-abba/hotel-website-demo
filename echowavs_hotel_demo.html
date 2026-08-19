@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echowavs Hotel Demo</title>
+<style>
+:root{--ink:#172033;--muted:#697386;--cream:#f7f3ec;--gold:#b88a4a;--white:#fff;--line:#e8e2d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff;padding:24px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:.04em}
+.logo small{display:block;font:10px/1.2 sans-serif;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:14px}
+.nav-links a{opacity:.9}.nav-links a:hover{opacity:1}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--gold);color:#fff;padding:12px 20px;border-radius:2px;font-weight:650;cursor:pointer}
+.nav-cta{padding:10px 16px}
+.hero{min-height:680px;position:relative;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,16,25,.76),rgba(10,16,25,.24)),url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{color:#fff;max-width:690px;padding-top:70px}
+.kicker{text-transform:uppercase;letter-spacing:.25em;font-size:12px;color:#dfc08d;font-weight:700;margin-bottom:18px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(48px,7vw,82px);margin-bottom:24px}
+.hero p{font-size:18px;max-width:580px;color:#f0f1f3;margin-bottom:32px}
+.btn-outline{display:inline-flex;padding:11px 20px;border:1px solid rgba(255,255,255,.55);color:#fff;margin-left:10px}
+.section{padding:92px 0}.cream{background:var(--cream)}
+.section-head{max-width:680px;margin-bottom:45px}
+.section-head h2{font-size:44px;margin-bottom:14px}
+.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden}
+.card img{width:100%;height:240px;object-fit:cover;display:block}
+.card-body{padding:22px}.card h3{font-family:Georgia,serif;font-size:25px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px}.price{color:var(--gold);font-weight:750;margin-top:13px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:65px;align-items:center}
+.about img{width:100%;height:500px;object-fit:cover}
+.about h2{font-size:48px;margin:10px 0 18px}.about p{color:var(--muted);margin-bottom:18px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.feature{padding:18px;background:#fff;border:1px solid var(--line)}.feature strong{display:block;margin-bottom:4px}.feature span{font-size:13px;color:var(--muted)}
+.page{display:none}.page.active{display:block}
+.booking{background:var(--ink);color:#fff;padding:36px 0}
+.booking-form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#b9c0cc;margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px;border:1px solid #3a4353;background:#202a3c;color:#fff;border-radius:2px}
+.footer{background:#0f1624;color:#c4cad3;padding:55px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.footer h3{font-family:Georgia,serif;color:#fff;margin-bottom:14px;font-size:22px}
+.footer p,.footer a{font-size:14px;color:#aeb6c2}.footer a{display:block;margin:7px 0}
+.copy{border-top:1px solid #283140;margin-top:35px;padding-top:18px;font-size:12px}
+.page-title{padding:150px 0 70px;background:var(--cream)}.page-title h1{color:var(--ink);font-size:60px;margin:0 0 10px}.page-title p{color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.contact-box{padding:28px;border:1px solid var(--line);margin-bottom:16px}.contact-box h3{font-family:Georgia,serif;margin-bottom:5px}.contact-box p{color:var(--muted)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}form input,form textarea,form select{width:100%;padding:14px;border:1px solid #dcd6cc;margin-bottom:14px;background:#fff}form textarea{height:145px;resize:vertical}
+.notice{margin-top:16px;padding:12px 14px;background:#eef5ed;color:#345b3b;display:none;font-size:14px}
+@media(max-width:800px){
+.nav-links{display:none}.hero{min-height:650px}.grid,.about,.contact-grid,.footer-grid{grid-template-columns:1fr}.booking-form{grid-template-columns:1fr 1fr}.booking-form .btn{grid-column:1/-1}
+.section{padding:65px 0}.about img{height:350px}.features{grid-template-columns:1fr}
+}
+@media(max-width:520px){.booking-form,form .row{grid-template-columns:1fr}.hero-content{padding-top:60px}h1{font-size:48px}.page-title h1{font-size:46px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" onclick="showPage('home')">AURELIA <small>Hotel & Residences</small></a>
+    <nav class="nav-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('rooms')">Rooms & Suites</a>
+      <a href="#experience">Experience</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+      <a class="nav-cta" href="#booking">Book a Stay</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home" class="page active">
+<section class="hero">
+  <div class="container hero-content">
+    <div class="kicker">A refined stay in Abuja</div>
+    <h1>Stay beautifully.<br>Live effortlessly.</h1>
+    <p>Discover a calm, elegant retreat designed for business travellers, weekend escapes and unforgettable stays in the heart of the city.</p>
+    <a class="btn" href="#booking">Check Availability</a>
+    <a class="btn-outline" href="#" onclick="showPage('rooms')">Explore Rooms</a>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="booking-form">
+      <div class="field"><label>Check-in</label><input type="date"></div>
+      <div class="field"><label>Check-out</label><input type="date"></div>
+      <div class="field"><label>Guests</label><select><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select></div>
+      <div class="field"><label>Room</label><select><option>Any Room</option><option>Deluxe Room</option><option>Executive Suite</option><option>Presidential Suite</option></select></div>
+      <button class="btn" onclick="alert('Demo booking request received. In a real site this would connect to the hotel booking system.')">Check Availability</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">The Aurelia experience</div>
+      <h2>Everything you need for a memorable stay.</h2>
+      <p>From beautifully appointed rooms to thoughtful hospitality, every detail is designed around your comfort.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"><div class="card-body"><h3>Beautiful Rooms</h3><p>Quiet, comfortable spaces with contemporary finishes and everything you need to unwind.</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80"><div class="card-body"><h3>Dining & Lounge</h3><p>Enjoy carefully prepared meals, drinks and relaxed conversations in our signature spaces.</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80"><div class="card-body"><h3>Wellness</h3><p>Recharge with a refreshing pool, fitness facilities and spaces designed for relaxation.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section cream">
+  <div class="container about">
+    <img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=80">
+    <div>
+      <div class="kicker">Welcome to Aurelia</div>
+      <h2>A better kind of hospitality.</h2>
+      <p>Aurelia Hotel & Residences combines modern comfort with warm Nigerian hospitality. Whether you're visiting Abuja for business or simply taking a break, our team is here to make your stay effortless.</p>
+      <div class="features">
+        <div class="feature"><strong>24/7 Concierge</strong><span>Always here when you need us.</span></div>
+        <div class="feature"><strong>Free Wi-Fi</strong><span>Fast, reliable connectivity.</span></div>
+        <div class="feature"><strong>Airport Transfers</strong><span>Comfortable arrivals and departures.</span></div>
+        <div class="feature"><strong>Secure Parking</strong><span>Convenient on-site parking.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="rooms" class="page">
+<section class="page-title"><div class="container"><div class="kicker">Stay your way</div><h1>Rooms & Suites</h1><p>Thoughtfully designed spaces for short visits, long stays and everything in between.</p></div></section>
+<section class="section">
+<div class="container">
+  <div class="grid">
+    <article class="card"><img src="https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&w=1000&q=80"><div class="card-body"><h3>Deluxe Room</h3><p>King bed, city view, workspace and modern bathroom.</p><div class="price">From ₦85,000 / night</div></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1000&q=80"><div class="card-body"><h3>Executive Suite</h3><p>Separate living area, premium amenities and panoramic views.</p><div class="price">From ₦140,000 / night</div></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80"><div class="card-body"><h3>Presidential Suite</h3><p>Expansive luxury suite with private lounge and elevated service.</p><div class="price">From ₦250,000 / night</div></div></article>
+  </div>
+</div>
+</section>
+<section class="section cream"><div class="container section-head"><div class="kicker">Need something specific?</div><h2>Let's make your stay exactly right.</h2><p>Contact our reservations team for room preferences, extended stays, group bookings and special requests.</p><br><a class="btn" href="#" onclick="showPage('contact')">Contact Reservations</a></div></section>
+</main>
+
+<main id="contact" class="page">
+<section class="page-title"><div class="container"><div class="kicker">We're here to help</div><h1>Contact us</h1><p>Planning a stay, hosting an event or simply have a question? Get in touch.</p></div></section>
+<section class="section"><div class="container contact-grid">
+<div>
+  <div class="contact-box"><h3>Reservations</h3><p>+234 800 000 0000<br>reservations@aureliahotel.ng</p></div>
+  <div class="contact-box"><h3>Location</h3><p>12 Example Avenue, Wuse 2, Abuja, Nigeria</p></div>
+  <div class="contact-box"><h3>Front Desk</h3><p>Available 24 hours a day, 7 days a week.</p></div>
+</div>
+<div>
+<form onsubmit="event.preventDefault();document.querySelector('.notice').style.display='block'">
+  <div class="row"><input required placeholder="Your name"><input required type="email" placeholder="Email address"></div>
+  <input placeholder="Phone number">
+  <select><option>General enquiry</option><option>Room reservation</option><option>Event booking</option><option>Corporate booking</option></select>
+  <textarea placeholder="How can we help?"></textarea>
+  <button class="btn" type="submit">Send Enquiry</button>
+  <div class="notice">Thank you. Your enquiry has been received. (Demo)</div>
+</form>
+</div>
+</div></section>
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div><h3>Aurelia Hotel & Residences</h3><p>A refined city stay designed around comfort, hospitality and effortless experiences.</p></div>
+<div><h3>Explore</h3><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('rooms')">Rooms & Suites</a><a href="#experience">Experience</a></div>
+<div><h3>Contact</h3><p>Wuse 2, Abuja, Nigeria</p><p>+234 800 000 0000</p><p>reservations@aureliahotel.ng</p></div>
+</div>
+<div class="copy">© 2026 Aurelia Hotel & Residences · Concept website by Echowavs</div>
+</div>
+</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById(id);
+  if(page){page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+}
+document.querySelectorAll('a[href="#experience"]').forEach(a=>a.addEventListener('click',()=> {
+  showPage('home');
+  setTimeout(()=>document.getElementById('experience').scrollIntoView({behavior:'smooth'}),50);
+}));
+</script>
+</body>
+</html>
